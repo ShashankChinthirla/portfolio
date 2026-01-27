@@ -1,26 +1,63 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ededed;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* RESET */
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* cursor: none;  <-- Optional: Enable if you want the custom cursor, otherwise comment out */
+}
+
+/* CRITICAL FIX: Do NOT put overflow-x: hidden on html/body. 
+   It kills sticky positioning. We handle overflow in the layout instead. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* TEXTURE LAYER */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  filter: contrast(170%) brightness(100%);
+}
+
+/* CUSTOM CURSOR STYLES */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+}
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* UTILITIES */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+  color: transparent;
+}
+
+/* HIDE SCROLLBAR (Optional but cleaner) */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }
