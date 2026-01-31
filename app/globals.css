@@ -61,3 +61,15 @@ html {
   width: 0px;
   background: transparent;
 }
+
+/* BLEND MODE UTILITY */
+.blend-difference {
+  mix-blend-mode: difference;
+  color: white; /* Base color must be light for difference to work on dark backgrounds */
+}
+
+/* Ensure cursor is always visible */
+.cursor-dot, .cursor-outline {
+  mix-blend-mode: difference;
+  z-index: 1000; /* Ensure it's on top of everything */
+}
